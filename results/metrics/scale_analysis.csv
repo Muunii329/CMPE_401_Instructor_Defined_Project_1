@@ -1,0 +1,11 @@
+exp_name,split,imgsz,small_total,small_recall,medium_total,medium_recall,large_total,large_recall,overall_recall,label
+exp01_yolo11n_640_baseline,val,640,26586,0.2504,11105,0.666,1068,0.8605,0.3863,YOLO11n Baseline (640)
+exp02_yolo11s_640_capacity,val,640,26586,0.3357,11105,0.7465,1068,0.8904,0.4687,YOLO11s Capacity (640)
+exp03_yolo11s_960_resolution,val,960,26586,0.464,11105,0.8113,1068,0.911,0.5758,YOLO11s High-Res (960)
+exp04_yolo11s_960_optimized,val,960,26586,0.4608,11105,0.8097,1068,0.8895,0.5726,YOLO11s Optimized (960)
+exp05_yolov8s_640_compare,val,640,26586,0.3308,11105,0.7473,1068,0.8979,0.4657,YOLOv8s (640)
+exp06_yolov10s_640_compare,val,640,26586,0.3399,11105,0.7524,1068,0.8933,0.4733,YOLOv10s (640)
+exp07_yolo26s_640_compare,val,640,26586,0.3462,11105,0.7435,1068,0.9007,0.4753,YOLO26s (640)
+exp08_yolo26s_960_optimized,val,960,26586,0.4605,11105,0.8042,1068,0.8998,0.5711,YOLO26s Optimized (960)
+exp04_yolo11s_960_optimized_infer1280,val,1280,26586,0.5345,11105,0.8238,1068,0.8933,0.6272,YOLO11s Optimized (960) + infer1280
+exp08_yolo26s_960_optimized_infer1280,val,1280,26586,0.5297,11105,0.8198,1068,0.8914,0.6228,YOLO26s Optimized (960) + infer1280

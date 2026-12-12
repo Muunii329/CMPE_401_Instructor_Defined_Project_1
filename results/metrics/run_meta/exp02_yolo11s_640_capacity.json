@@ -1,0 +1,19 @@
+{
+  "exp_name": "exp02_yolo11s_640_capacity",
+  "group": "iterative",
+  "stage": "Cycle 1 (Model Capacity)",
+  "label": "YOLO11s Capacity (640)",
+  "model": "yolo11s.pt",
+  "imgsz": 640,
+  "batch": 16,
+  "epochs": 20,
+  "cos_lr": false,
+  "weight_decay": 0.0005,
+  "copy_paste": 0.0,
+  "mixup": 0.0,
+  "scale": 0.5,
+  "train_time_sec": 2540.42,
+  "train_time_min": 42.34,
+  "weights_path": "models/exp02_yolo11s_640_capacity.pt",
+  "weights_size_mb": 18.27
+}

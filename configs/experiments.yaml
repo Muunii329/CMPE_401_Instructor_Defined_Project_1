@@ -1,0 +1,173 @@
+defaults:
+  data: configs/visdrone.yaml
+  epochs: 20
+  seed: 42
+  workers: 2
+  device: 0
+  patience: 20
+  amp: true
+  deterministic: true
+  plots: true
+  save: true
+  val: true
+
+experiments:
+  exp01_yolo11n_640_baseline:
+    group: iterative
+    stage: Baseline
+    label: YOLO11n Baseline (640)
+    model: yolo11n.pt
+    imgsz: 640
+    batch: 16
+    nbs: 64
+    optimizer: auto
+    lr0: 0.01
+    lrf: 0.01
+    cos_lr: false
+    weight_decay: 0.0005
+    warmup_epochs: 3.0
+    mosaic: 1.0
+    mixup: 0.0
+    copy_paste: 0.0
+    scale: 0.5
+    close_mosaic: 5
+
+  exp02_yolo11s_640_capacity:
+    group: iterative
+    stage: Cycle 1 (Model Capacity)
+    label: YOLO11s Capacity (640)
+    model: yolo11s.pt
+    imgsz: 640
+    batch: 16
+    nbs: 64
+    optimizer: auto
+    lr0: 0.01
+    lrf: 0.01
+    cos_lr: false
+    weight_decay: 0.0005
+    warmup_epochs: 3.0
+    mosaic: 1.0
+    mixup: 0.0
+    copy_paste: 0.0
+    scale: 0.5
+    close_mosaic: 5
+
+  exp03_yolo11s_960_resolution:
+    group: iterative
+    stage: Cycle 2 (High Resolution)
+    label: YOLO11s High-Res (960)
+    model: yolo11s.pt
+    imgsz: 960
+    batch: 8
+    nbs: 64
+    optimizer: auto
+    lr0: 0.01
+    lrf: 0.01
+    cos_lr: false
+    weight_decay: 0.0005
+    warmup_epochs: 3.0
+    mosaic: 1.0
+    mixup: 0.0
+    copy_paste: 0.0
+    scale: 0.5
+    close_mosaic: 5
+
+  exp04_yolo11s_960_optimized:
+    group: iterative
+    stage: Cycle 3 (Augmentation + Cosine LR + Reg)
+    label: YOLO11s Optimized (960)
+    model: yolo11s.pt
+    imgsz: 960
+    batch: 8
+    nbs: 64
+    optimizer: AdamW
+    lr0: 0.0008
+    lrf: 0.01
+    cos_lr: true
+    weight_decay: 0.0008
+    warmup_epochs: 4.0
+    mosaic: 1.0
+    mixup: 0.1
+    copy_paste: 0.15
+    scale: 0.65
+    close_mosaic: 5
+
+  exp05_yolov8s_640_compare:
+    group: multiversion
+    stage: Multi-Version Comparison
+    label: YOLOv8s (640)
+    model: yolov8s.pt
+    imgsz: 640
+    batch: 16
+    nbs: 64
+    optimizer: auto
+    lr0: 0.01
+    lrf: 0.01
+    cos_lr: false
+    weight_decay: 0.0005
+    warmup_epochs: 3.0
+    mosaic: 1.0
+    mixup: 0.0
+    copy_paste: 0.0
+    scale: 0.5
+    close_mosaic: 5
+
+  exp06_yolov10s_640_compare:
+    group: multiversion
+    stage: Multi-Version Comparison
+    label: YOLOv10s (640)
+    model: yolov10s.pt
+    imgsz: 640
+    batch: 16
+    nbs: 64
+    optimizer: auto
+    lr0: 0.01
+    lrf: 0.01
+    cos_lr: false
+    weight_decay: 0.0005
+    warmup_epochs: 3.0
+    mosaic: 1.0
+    mixup: 0.0
+    copy_paste: 0.0
+    scale: 0.5
+    close_mosaic: 5
+
+  exp07_yolo26s_640_compare:
+    group: multiversion
+    stage: Multi-Version Comparison
+    label: YOLO26s (640)
+    model: yolo26s.pt
+    imgsz: 640
+    batch: 8
+    nbs: 64
+    optimizer: auto
+    lr0: 0.01
+    lrf: 0.01
+    cos_lr: false
+    weight_decay: 0.0005
+    warmup_epochs: 3.0
+    mosaic: 1.0
+    mixup: 0.0
+    copy_paste: 0.0
+    scale: 0.5
+    close_mosaic: 5
+
+  exp08_yolo26s_960_optimized:
+    group: iterative
+    stage: Cycle 4 (YOLO26s High-Res Optimized)
+    label: YOLO26s Optimized (960)
+    model: yolo26s.pt
+    imgsz: 960
+    batch: 4
+    nbs: 64
+    optimizer: auto
+    lr0: 0.01
+    lrf: 0.01
+    cos_lr: true
+    weight_decay: 0.0005
+    warmup_epochs: 3.0
+    mosaic: 1.0
+    mixup: 0.0
+    copy_paste: 0.0
+    scale: 0.55
+    close_mosaic: 5

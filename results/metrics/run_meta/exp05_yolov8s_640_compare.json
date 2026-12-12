@@ -1,0 +1,19 @@
+{
+  "exp_name": "exp05_yolov8s_640_compare",
+  "group": "multiversion",
+  "stage": "Multi-Version Comparison",
+  "label": "YOLOv8s (640)",
+  "model": "yolov8s.pt",
+  "imgsz": 640,
+  "batch": 16,
+  "epochs": 20,
+  "cos_lr": false,
+  "weight_decay": 0.0005,
+  "copy_paste": 0.0,
+  "mixup": 0.0,
+  "scale": 0.5,
+  "train_time_sec": 2209.1,
+  "train_time_min": 36.82,
+  "weights_path": "models/exp05_yolov8s_640_compare.pt",
+  "weights_size_mb": 21.46
+}

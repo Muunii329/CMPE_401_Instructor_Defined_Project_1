@@ -1,0 +1,19 @@
+{
+  "exp_name": "exp08_yolo26s_960_optimized",
+  "group": "iterative",
+  "stage": "Cycle 4 (YOLO26s High-Res Optimized)",
+  "label": "YOLO26s Optimized (960)",
+  "model": "yolo26s.pt",
+  "imgsz": 960,
+  "batch": 4,
+  "epochs": 20,
+  "cos_lr": true,
+  "weight_decay": 0.0005,
+  "copy_paste": 0.0,
+  "mixup": 0.0,
+  "scale": 0.55,
+  "train_time_sec": 5948.14,
+  "train_time_min": 99.14,
+  "weights_path": "models/exp08_yolo26s_960_optimized.pt",
+  "weights_size_mb": 19.39
+}

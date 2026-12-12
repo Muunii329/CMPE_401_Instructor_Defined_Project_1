@@ -1,0 +1,19 @@
+{
+  "exp_name": "exp04_yolo11s_960_optimized",
+  "group": "iterative",
+  "stage": "Cycle 3 (Augmentation + Cosine LR + Reg)",
+  "label": "YOLO11s Optimized (960)",
+  "model": "yolo11s.pt",
+  "imgsz": 960,
+  "batch": 8,
+  "epochs": 20,
+  "cos_lr": true,
+  "weight_decay": 0.0008,
+  "copy_paste": 0.15,
+  "mixup": 0.1,
+  "scale": 0.65,
+  "train_time_sec": 4612.31,
+  "train_time_min": 76.87,
+  "weights_path": "models/exp04_yolo11s_960_optimized.pt",
+  "weights_size_mb": 18.31
+}

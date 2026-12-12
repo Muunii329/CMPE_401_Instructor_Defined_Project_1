@@ -1,0 +1,12 @@
+torch==2.6.0
+torchvision==0.21.0
+ultralytics==8.4.234
+opencv-python-headless>=4.10.0
+numpy>=2.0.0
+pandas>=2.2.0
+matplotlib>=3.9.0
+seaborn>=0.13.2
+pyyaml>=6.0.2
+pillow>=10.4.0
+tqdm>=4.66.0
+tabulate>=0.9.0

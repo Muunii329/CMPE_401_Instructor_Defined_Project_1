@@ -1,0 +1,19 @@
+{
+  "exp_name": "exp01_yolo11n_640_baseline",
+  "group": "iterative",
+  "stage": "Baseline",
+  "label": "YOLO11n Baseline (640)",
+  "model": "yolo11n.pt",
+  "imgsz": 640,
+  "batch": 16,
+  "epochs": 20,
+  "cos_lr": false,
+  "weight_decay": 0.0005,
+  "copy_paste": 0.0,
+  "mixup": 0.0,
+  "scale": 0.5,
+  "train_time_sec": 1855.65,
+  "train_time_min": 30.93,
+  "weights_path": "models/exp01_yolo11n_640_baseline.pt",
+  "weights_size_mb": 5.23
+}

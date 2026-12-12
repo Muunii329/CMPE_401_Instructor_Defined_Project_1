@@ -1,0 +1,19 @@
+{
+  "exp_name": "exp03_yolo11s_960_resolution",
+  "group": "iterative",
+  "stage": "Cycle 2 (High Resolution)",
+  "label": "YOLO11s High-Res (960)",
+  "model": "yolo11s.pt",
+  "imgsz": 960,
+  "batch": 8,
+  "epochs": 20,
+  "cos_lr": false,
+  "weight_decay": 0.0005,
+  "copy_paste": 0.0,
+  "mixup": 0.0,
+  "scale": 0.5,
+  "train_time_sec": 5086.44,
+  "train_time_min": 84.77,
+  "weights_path": "models/exp03_yolo11s_960_resolution.pt",
+  "weights_size_mb": 18.31
+}
