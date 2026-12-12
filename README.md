@@ -46,6 +46,8 @@ CMPE_401_Instructor_Defined_Project_1/
 │   ├── exp07_yolo26s_640_compare.pt
 │   └── exp08_yolo26s_960_optimized.pt
 ├── results/
+│   ├── challenge/
+│   │   └── visdrone_test_challenge_predictions.zip  Official 1,580-file test-challenge submission (conf=0.001)
 │   ├── eda/dataset_stats.json
 │   ├── metrics/
 │   │   ├── all_experiments_summary.csv     Full validation metrics and latency benchmark
@@ -289,7 +291,11 @@ To compare architectural generations fairly, we trained four small-scale YOLO mo
 
 ## Challenge Set Evaluation (`VisDrone2019-DET test-challenge`)
 
-Because `test-challenge` (1,580 images) has private ground truth labels for official competition scoring, we ran both of our top-performing 1280px models (`exp04_yolo11s_960_optimized @ 1280` as our primary submission and `exp08_yolo26s_960_optimized @ 1280` as a cross-architecture consistency check) across all 1,580 challenge images at `conf=0.25` and exported official VisDrone submission format `.txt` files (`<x>,<y>,<w>,<h>,<score>,<category>,<truncation>,<occlusion>`).
+Because `test-challenge` (1,580 images) has private ground truth labels for official competition scoring, we ran both of our top-performing 1280px models (`exp04_yolo11s_960_optimized @ 1280` as our primary submission and `exp08_yolo26s_960_optimized @ 1280` as a cross-architecture consistency check) across all 1,580 challenge images.
+
+For official mAP scoring, the full competition submission archive is included directly in the repository at [`results/challenge/visdrone_test_challenge_predictions.zip`](results/challenge/visdrone_test_challenge_predictions.zip) (9.23 MB, 1,580 `.txt` files matching every `test-challenge` image stem). That archive is exported from our top `test-dev` champion (`exp04_yolo11s_960_optimized.pt` at `imgsz=1280`) using `conf=0.001`, `iou=0.6`, and `max_det=500` (612,000 ranked proposals total) so the official VisDrone evaluator integrates the complete precision-recall curve without truncating low-confidence recall. Every line follows the official VisDrone-DET format: `<bbox_left>,<bbox_top>,<bbox_width>,<bbox_height>,<score>,<object_category>,<truncation>,<occlusion>` with categories 1 through 10.
+
+To inspect visual quality and calibrated high-confidence prediction distributions without low-score clutter, the table and plots below summarize detections at `conf=0.25`:
 
 | Challenge Metric (1,580 Unlabeled Images) | Primary Champion (`exp04` YOLO11s Opt @ 1280) | Cross-Check (`exp08` YOLO26s Opt @ 1280) |
 | :--- | :---: | :---: |
@@ -358,7 +364,13 @@ Evaluate all trained weights on `val`, `test-dev`, scale-stratified recall, and 
 python scripts/evaluate_models.py
 ```
 
-Generate official VisDrone submission files for `test-challenge` using the included trained champion weights (no retraining required):
+Generate the official VisDrone `test-challenge` submission archive using the included trained champion weights (no retraining required):
+
+```bash
+python scripts/infer_challenge.py --weights models/exp04_yolo11s_960_optimized.pt --imgsz 1280 --conf 0.001 --iou 0.6 --max-det 500 --out-dir challenge_predictions --export-zip results/challenge/visdrone_test_challenge_predictions.zip --skip-summary
+```
+
+To regenerate the high-confidence (`conf=0.25`) summary statistics and qualitative challenge grid:
 
 ```bash
 python scripts/infer_challenge.py --weights models/exp04_yolo11s_960_optimized.pt --imgsz 1280 --conf 0.25 --out-dir challenge_predictions

@@ -1,6 +1,7 @@
 import argparse
 import json
 import time
+import zipfile
 from collections import Counter
 from pathlib import Path
 import cv2
@@ -34,8 +35,12 @@ def run_challenge_inference(
     grid_fig_path: Path,
     imgsz: int,
     conf: float,
+    iou: float,
+    max_det: int,
     augment: bool,
     device: int,
+    export_zip: Path | None,
+    skip_summary: bool,
 ) -> dict:
     model = YOLO(str(weights_path))
     img_paths = sorted(images_dir.glob("*.jpg"))
@@ -58,6 +63,8 @@ def run_challenge_inference(
             source=[str(p) for p in batch_paths],
             imgsz=imgsz,
             conf=conf,
+            iou=iou,
+            max_det=max_det,
             augment=augment,
             device=device,
             verbose=False,
@@ -119,35 +126,43 @@ def run_challenge_inference(
         "detections_per_image_hist": np.histogram(arr_det, bins=25, range=(0, 250))[0].tolist(),
     }
 
-    summary_json.parent.mkdir(parents=True, exist_ok=True)
-    summary_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    if export_zip is not None:
+        export_zip.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(export_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            for txt_path in sorted(pred_out_dir.glob("*.txt")):
+                zf.write(txt_path, arcname=txt_path.name)
+        print(f"Exported VisDrone submission archive to {export_zip} ({export_zip.stat().st_size / (1024 * 1024):.2f} MB)")
 
-    candidate_records.sort(key=lambda x: x[0])
-    n = len(candidate_records)
-    pick_indices = [
-        int(n * 0.25),
-        int(n * 0.50),
-        int(n * 0.72),
-        int(n * 0.85),
-        int(n * 0.94),
-        int(n * 0.985),
-    ]
-    picked = [candidate_records[min(max(idx, 0), n - 1)] for idx in pick_indices]
+    if not skip_summary:
+        summary_json.parent.mkdir(parents=True, exist_ok=True)
+        summary_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    fig, axes = plt.subplots(2, 3, figsize=(18, 10.5), dpi=200)
-    for ax, (det_cnt, img_path) in zip(axes.flat, picked):
-        res = model.predict(source=str(img_path), imgsz=imgsz, conf=conf, augment=augment, device=device, verbose=False)[0]
-        plotted = res.plot(line_width=1, font_size=0.4, labels=True)
-        rgb = cv2.cvtColor(plotted, cv2.COLOR_BGR2RGB)
-        ax.imshow(rgb)
-        ax.set_title(f"{img_path.stem} ({det_cnt} detections)", fontsize=10, fontweight="bold")
-        ax.axis("off")
+        candidate_records.sort(key=lambda x: x[0])
+        n = len(candidate_records)
+        pick_indices = [
+            int(n * 0.25),
+            int(n * 0.50),
+            int(n * 0.72),
+            int(n * 0.85),
+            int(n * 0.94),
+            int(n * 0.985),
+        ]
+        picked = [candidate_records[min(max(idx, 0), n - 1)] for idx in pick_indices]
 
-    fig.suptitle("Champion Model Qualitative Detections on VisDrone2019-DET test-challenge", fontsize=14, fontweight="bold")
-    plt.tight_layout(rect=[0, 0, 1, 0.96])
-    grid_fig_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(grid_fig_path, dpi=220, bbox_inches="tight")
-    plt.close(fig)
+        fig, axes = plt.subplots(2, 3, figsize=(18, 10.5), dpi=200)
+        for ax, (det_cnt, img_path) in zip(axes.flat, picked):
+            res = model.predict(source=str(img_path), imgsz=imgsz, conf=conf, iou=iou, max_det=max_det, augment=augment, device=device, verbose=False)[0]
+            plotted = res.plot(line_width=1, font_size=0.4, labels=True)
+            rgb = cv2.cvtColor(plotted, cv2.COLOR_BGR2RGB)
+            ax.imshow(rgb)
+            ax.set_title(f"{img_path.stem} ({det_cnt} detections)", fontsize=10, fontweight="bold")
+            ax.axis("off")
+
+        fig.suptitle("Champion Model Qualitative Detections on VisDrone2019-DET test-challenge", fontsize=14, fontweight="bold")
+        plt.tight_layout(rect=[0, 0, 1, 0.96])
+        grid_fig_path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(grid_fig_path, dpi=140, bbox_inches="tight")
+        plt.close(fig)
 
     print(
         f"test-challenge complete: {summary['total_detections']} detections across "
@@ -166,8 +181,12 @@ def main() -> None:
     parser.add_argument("--grid-fig", type=Path, default=Path("results/figures/10_test_challenge_detections.png"))
     parser.add_argument("--imgsz", type=int, default=1280)
     parser.add_argument("--conf", type=float, default=0.25)
+    parser.add_argument("--iou", type=float, default=0.6)
+    parser.add_argument("--max-det", type=int, default=500)
     parser.add_argument("--augment", action="store_true")
     parser.add_argument("--device", type=int, default=0)
+    parser.add_argument("--export-zip", type=Path, default=None)
+    parser.add_argument("--skip-summary", action="store_true")
     args = parser.parse_args()
 
     run_challenge_inference(
@@ -178,8 +197,12 @@ def main() -> None:
         args.grid_fig,
         args.imgsz,
         args.conf,
+        args.iou,
+        args.max_det,
         args.augment,
         args.device,
+        args.export_zip,
+        args.skip_summary,
     )
 
 
